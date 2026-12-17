@@ -1,3 +1,75 @@
+# Autenticación con Laravel · EjemploSeg
+
+Materia: Lenguajes de Programación | Periodo: 2026-2 | Estado: Completado
+
+Aplicación de registro e inicio de sesión con panel autenticado.
+
+## Equipo de trabajo
+
+- [Bryan Grogan](https://github.com/BryanGrogan24)
+
+## Capturas / Demo
+
+![Autenticación con Laravel · EjemploSeg · vista principal](docs/screenshots/main.png)
+
+**Demostración propuesta.** Crear una cuenta de prueba, cerrar sesión e intentar abrir el panel sin autenticación. Debe solicitar el inicio de sesión.
+
+## Funcionalidad
+
+- [x] Configurar Fortify para gestionar la autenticación. [Commit 950e104](https://github.com/BryanGrogan24/EjemploSeg/commit/950e104c3f799639692f68b0d382b7b73a7c57f5)
+- [x] Vincular las vistas Blade al panel protegido. [Commit 26eae39](https://github.com/BryanGrogan24/EjemploSeg/commit/26eae397ae80dd51257b5f5ddd9addd0d8857270)
+- [x] Unificar los formularios de acceso y registro. [Commit 0cfd6ed](https://github.com/BryanGrogan24/EjemploSeg/commit/0cfd6ed6c5f56d0725bcf66facde6841ad472123)
+
+## Tecnologías
+
+`Laravel 13` | `PHP` | `Fortify` | `Blade` | `Composer` | `Vite`
+
+## Ejecución
+
+Con Git instalado y acceso al repositorio, partir de un directorio nuevo.
+
+```bash
+git clone https://github.com/BryanGrogan24/EjemploSeg.git proyecto
+cd proyecto
+```
+
+Instalar PHP compatible con `composer.json`, Composer, Node.js y npm. Habilitar PDO SQLite y usar una base local vacía. En PowerShell, sobre un clon nuevo:
+```bash
+composer install
+Copy-Item .env.example .env
+php artisan key:generate
+New-Item database/database.sqlite -ItemType File -ErrorAction SilentlyContinue
+php artisan migrate
+npm install
+npm run build
+php artisan serve
+```
+Comprobar que `DB_CONNECTION=sqlite` antes de migrar. Abrir la dirección que indique Artisan.
+
+## Métricas de Progreso
+
+| Indicador | Valor |
+|---|---|
+| Commits totales | 3 |
+| Issues / PRs fusionados | 0 / 0 |
+| Cobertura de pruebas | Sin porcentaje verificado |
+| Última actualización | 2026-10-01 |
+
+Corte del 17 de diciembre de 2026 sobre [`main` · 0cfd6ed](https://github.com/BryanGrogan24/EjemploSeg/commit/0cfd6ed6c5f56d0725bcf66facde6841ad472123). El recuento incluye los commits alcanzables desde esa revisión, incluidos los del equipo. Las incidencias y los PR corresponden al repositorio completo.
+
+## Reflexión y Aprendizajes
+
+**Habilidad y conceptos aplicados.** Fortify separa las acciones de autenticación de las vistas Blade. Ocultar el enlace de acceso al panel no protege la ruta: el control de sesión debe aplicarse en el servidor.
+
+**Qué funcionó bien.** La plantilla compartida conserva la misma estructura en el inicio de sesión y el registro.
+
+**Qué se podría mejorar.** Añadir pruebas HTTP de acceso anónimo, correo duplicado y credenciales inválidas.
+
+
+---
+
+## Referencia del framework Laravel
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
